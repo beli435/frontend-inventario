@@ -1,0 +1,63 @@
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white text-center">
+      <h4>Sistema de Inventario</h4>
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="guardar()" class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label">Nombre del producto</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="producto.nombre"
+            name="nombre"
+            required
+          />
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Cantidad</label>
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="producto.cantidad"
+            name="cantidad"
+            required
+          />
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-success w-100">
+            {{ editando ? 'Actualizar' : 'Guardar' }}
+          </button>
+        </div>
+      </form>
+
+      <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Cantidad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let p of productos">
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.cantidad }}</td>
+            <td>
+              <button class="btn btn-warning btn-sm me-2" (click)="editar(p)">Editar</button>
+
+              <button class="btn btn-danger btn-sm" (click)="eliminar(p.id)">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
