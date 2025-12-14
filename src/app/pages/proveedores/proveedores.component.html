@@ -1,0 +1,67 @@
+<div class="container mt-4">
+  <h2>Proveedores</h2>
+
+  <form (ngSubmit)="guardar()" class="row g-2 mb-3">
+    <div class="col-md-4">
+      <input
+        class="form-control"
+        placeholder="Nombre"
+        [(ngModel)]="proveedor.nombre"
+        name="nombre"
+        required
+      />
+    </div>
+
+    <div class="col-md-4">
+      <input
+        class="form-control"
+        placeholder="Marca"
+        [(ngModel)]="proveedor.marca"
+        name="marca"
+        required
+      />
+    </div>
+
+    <div class="col-md-2">
+      <input
+        type="number"
+        class="form-control"
+        placeholder="Cantidad"
+        [(ngModel)]="proveedor.cantidad"
+        name="cantidad"
+        required
+      />
+    </div>
+
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Marca</th>
+        <th>Cantidad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of proveedores">
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.marca }}</td>
+        <td>{{ p.cantidad }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="editar(p)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(p.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

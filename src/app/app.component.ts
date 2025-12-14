@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { ProductosComponent } from './pages/productos/productos.component';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [ProductosComponent],
-  template: '<app-productos></app-productos>',
+  imports: [RouterModule],
+  templateUrl: './app.component.html',
 })
 export class AppComponent {}

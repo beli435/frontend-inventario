@@ -11,29 +11,26 @@ import { ProductosService } from '../../services/productos.service';
 })
 export class ProductosComponent implements OnInit {
   productos: any[] = [];
-  producto = {
-    nombre: '',
-    cantidad: '',
-  };
+  producto = { nombre: '', cantidad: '' };
 
   editando = false;
   idEditar: number | null = null;
 
   constructor(private productosService: ProductosService) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.cargarProductos();
   }
 
-  cargarProductos(): void {
-    this.productosService.getProductos().subscribe((data: any[]) => {
+  cargarProductos() {
+    this.productosService.getProductos().subscribe((data) => {
       this.productos = data;
     });
   }
 
-  guardar(): void {
-    if (this.editando && this.idEditar !== null) {
-      this.productosService.actualizarProducto(this.idEditar, this.producto).subscribe(() => {
+  guardar() {
+    if (this.editando) {
+      this.productosService.actualizarProducto(this.idEditar!, this.producto).subscribe(() => {
         this.reset();
         this.cargarProductos();
       });
@@ -45,19 +42,19 @@ export class ProductosComponent implements OnInit {
     }
   }
 
-  editar(p: any): void {
+  editar(p: any) {
     this.producto = { nombre: p.nombre, cantidad: p.cantidad };
     this.idEditar = p.id;
     this.editando = true;
   }
 
-  eliminar(id: number): void {
+  eliminar(id: number) {
     if (confirm('¿Eliminar producto?')) {
       this.productosService.eliminarProducto(id).subscribe(() => this.cargarProductos());
     }
   }
 
-  reset(): void {
+  reset() {
     this.producto = { nombre: '', cantidad: '' };
     this.editando = false;
     this.idEditar = null;

@@ -1,0 +1,59 @@
+<div class="container mt-4">
+  <h2>Reparaciones</h2>
+
+  <form (ngSubmit)="guardar()" class="row g-2 mb-3">
+    <div class="col-md-4">
+      <input
+        class="form-control"
+        placeholder="Nombre"
+        [(ngModel)]="reparacion.nombre"
+        name="nombre"
+        required
+      />
+    </div>
+
+    <div class="col-md-3">
+      <input class="form-control" placeholder="Marca" [(ngModel)]="reparacion.marca" name="marca" />
+    </div>
+
+    <div class="col-md-3">
+      <input
+        class="form-control"
+        placeholder="Tiempo"
+        [(ngModel)]="reparacion.tiempo"
+        name="tiempo"
+      />
+    </div>
+
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Marca</th>
+        <th>Tiempo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of reparaciones">
+        <td>{{ r.id }}</td>
+        <td>{{ r.nombre }}</td>
+        <td>{{ r.marca }}</td>
+        <td>{{ r.tiempo }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="editar(r)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(r.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
