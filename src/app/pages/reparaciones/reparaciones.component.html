@@ -1,7 +1,10 @@
 <div class="container mt-4">
   <h2>Reparaciones</h2>
 
-  <form (ngSubmit)="guardar()" class="row g-2 mb-3">
+  <!-- FORMULARIO -->
+  <form #f="ngForm" (ngSubmit)="guardar()" class="row g-2 mb-3">
+
+    <!-- NOMBRE -->
     <div class="col-md-4">
       <input
         class="form-control"
@@ -9,29 +12,59 @@
         [(ngModel)]="reparacion.nombre"
         name="nombre"
         required
+        #nombre="ngModel"
       />
+      <small class="text-danger" *ngIf="nombre.invalid && nombre.touched">
+        El nombre es obligatorio
+      </small>
     </div>
 
-    <div class="col-md-3">
-      <input class="form-control" placeholder="Marca" [(ngModel)]="reparacion.marca" name="marca" />
-    </div>
-
+    <!-- MARCA -->
     <div class="col-md-3">
       <input
         class="form-control"
-        placeholder="Tiempo"
-        [(ngModel)]="reparacion.tiempo"
-        name="tiempo"
+        placeholder="Marca"
+        [(ngModel)]="reparacion.marca"
+        name="marca"
+        required
+        #marca="ngModel"
       />
+      <small class="text-danger" *ngIf="marca.invalid && marca.touched">
+        La marca es obligatoria
+      </small>
     </div>
 
+    <!-- TIEMPO (SOLO NÚMEROS) -->
+    <div class="col-md-3">
+      <input
+        type="number"
+        class="form-control"
+        placeholder="Tiempo (días)"
+        [(ngModel)]="reparacion.tiempo"
+        name="tiempo"
+        required
+        min="1"
+        #tiempo="ngModel"
+      />
+      <small class="text-danger" *ngIf="tiempo.invalid && tiempo.touched">
+        Ingrese un número válido
+      </small>
+    </div>
+
+    <!-- BOTÓN -->
     <div class="col-md-2">
-      <button class="btn btn-primary w-100">
+      <button
+        class="btn btn-primary w-100"
+        type="submit"
+        [disabled]="f.invalid"
+      >
         {{ editando ? 'Actualizar' : 'Guardar' }}
       </button>
     </div>
+
   </form>
 
+  <!-- TABLA -->
   <table class="table table-bordered table-striped">
     <thead class="table-dark">
       <tr>
@@ -50,8 +83,12 @@
         <td>{{ r.marca }}</td>
         <td>{{ r.tiempo }}</td>
         <td>
-          <button class="btn btn-warning btn-sm me-2" (click)="editar(r)">Editar</button>
-          <button class="btn btn-danger btn-sm" (click)="eliminar(r.id)">Eliminar</button>
+          <button class="btn btn-warning btn-sm me-2" (click)="editar(r)">
+            Editar
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(r.id)">
+            Eliminar
+          </button>
         </td>
       </tr>
     </tbody>

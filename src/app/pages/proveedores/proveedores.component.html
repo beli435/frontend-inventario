@@ -1,7 +1,10 @@
 <div class="container mt-4">
   <h2>Proveedores</h2>
 
-  <form (ngSubmit)="guardar()" class="row g-2 mb-3">
+  <!-- FORMULARIO -->
+  <form #f="ngForm" (ngSubmit)="guardar()" class="row g-2 mb-3">
+
+    <!-- NOMBRE -->
     <div class="col-md-4">
       <input
         class="form-control"
@@ -9,9 +12,14 @@
         [(ngModel)]="proveedor.nombre"
         name="nombre"
         required
+        #nombre="ngModel"
       />
+      <small class="text-danger" *ngIf="nombre.invalid && nombre.touched">
+        El nombre es obligatorio
+      </small>
     </div>
 
+    <!-- MARCA -->
     <div class="col-md-4">
       <input
         class="form-control"
@@ -19,9 +27,14 @@
         [(ngModel)]="proveedor.marca"
         name="marca"
         required
+        #marca="ngModel"
       />
+      <small class="text-danger" *ngIf="marca.invalid && marca.touched">
+        La marca es obligatoria
+      </small>
     </div>
 
+    <!-- CANTIDAD (SOLO NÚMEROS) -->
     <div class="col-md-2">
       <input
         type="number"
@@ -30,16 +43,28 @@
         [(ngModel)]="proveedor.cantidad"
         name="cantidad"
         required
+        min="1"
+        #cantidad="ngModel"
       />
+      <small class="text-danger" *ngIf="cantidad.invalid && cantidad.touched">
+        Ingrese una cantidad válida
+      </small>
     </div>
 
+    <!-- BOTÓN -->
     <div class="col-md-2">
-      <button class="btn btn-primary w-100">
+      <button
+        class="btn btn-primary w-100"
+        type="submit"
+        [disabled]="f.invalid"
+      >
         {{ editando ? 'Actualizar' : 'Guardar' }}
       </button>
     </div>
+
   </form>
 
+  <!-- TABLA -->
   <table class="table table-bordered table-striped">
     <thead class="table-dark">
       <tr>
@@ -58,8 +83,12 @@
         <td>{{ p.marca }}</td>
         <td>{{ p.cantidad }}</td>
         <td>
-          <button class="btn btn-warning btn-sm me-2" (click)="editar(p)">Editar</button>
-          <button class="btn btn-danger btn-sm" (click)="eliminar(p.id)">Eliminar</button>
+          <button class="btn btn-warning btn-sm me-2" (click)="editar(p)">
+            Editar
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(p.id)">
+            Eliminar
+          </button>
         </td>
       </tr>
     </tbody>

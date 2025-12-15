@@ -1,7 +1,9 @@
 <h2 class="mb-3">Gestión de Categorías</h2>
 
-<form (ngSubmit)="guardar()" class="mb-4">
+<form #f="ngForm" (ngSubmit)="guardar()" class="mb-4">
   <div class="row g-3">
+
+    <!-- NOMBRE -->
     <div class="col-md-6">
       <input
         class="form-control"
@@ -9,21 +11,40 @@
         [(ngModel)]="categoria.nombre"
         name="nombre"
         required
+        minlength="3"
+        #nombre="ngModel"
       />
+      <small class="text-danger" *ngIf="nombre.invalid && nombre.touched">
+        El nombre es obligatorio (mínimo 3 caracteres)
+      </small>
     </div>
 
+    <!-- GUARDAR / ACTUALIZAR -->
     <div class="col-md-2">
-      <button class="btn btn-primary w-100">
+      <button
+        class="btn btn-primary w-100"
+        type="submit"
+        [disabled]="f.invalid"
+      >
         {{ editando ? 'Actualizar' : 'Guardar' }}
       </button>
     </div>
 
+    <!-- CANCELAR -->
     <div class="col-md-2" *ngIf="editando">
-      <button type="button" class="btn btn-secondary w-100" (click)="reset()">Cancelar</button>
+      <button
+        type="button"
+        class="btn btn-secondary w-100"
+        (click)="reset()"
+      >
+        Cancelar
+      </button>
     </div>
+
   </div>
 </form>
 
+<!-- TABLA -->
 <table class="table table-bordered table-striped">
   <thead class="table-dark">
     <tr>
@@ -38,8 +59,12 @@
       <td>{{ c.id }}</td>
       <td>{{ c.nombre }}</td>
       <td>
-        <button class="btn btn-warning btn-sm me-2" (click)="editar(c)">Editar</button>
-        <button class="btn btn-danger btn-sm" (click)="eliminar(c.id)">Eliminar</button>
+        <button class="btn btn-warning btn-sm me-2" (click)="editar(c)">
+          Editar
+        </button>
+        <button class="btn btn-danger btn-sm" (click)="eliminar(c.id)">
+          Eliminar
+        </button>
       </td>
     </tr>
   </tbody>
